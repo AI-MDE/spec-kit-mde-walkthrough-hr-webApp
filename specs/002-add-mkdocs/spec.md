@@ -14,6 +14,9 @@
 - ops: `package.json` (modify) — add `docs:setup`, `docs:build`, `docs:serve`, `docs:screenshots`, add `playwright` devDep
 - ops: `requirements.txt` (create) — Python deps for MkDocs build
 - ops: `.gitignore` (modify) — ignore `mkdocs/docs/` and `mkdocs/site/`
+- code: `src/server/app.ts` (modify) — mount `mkdocs/site/` as static at `/docs`
+- code: `src/client/App.tsx` (modify) — add `Docs` link in the dashboard header and a `application documentation` link on the login screen
+- documentation: `docs/operate/deployment.md` (modify) — add `docs:setup`/`docs:build` to the deployment sequence
 - memory: `.specify/memory/app/technology-stack.md` (modify) — Documentation section with the five-folder taxonomy and quality requirements
 
 ## Summary
@@ -61,6 +64,7 @@ Not applicable — this is a normal scoped change, not first-run setup.
 - Each design doc must carry: a Logical Data Model, a Physical Data Model, an Architecture diagram, at least one Interaction (sequence) diagram, and a State diagram for any entity with a lifecycle (DR-017).
 - Each usage doc must embed at least one screenshot taken against the seed-populated database. Screenshots live in `docs/usage/screenshots/` and are captured by `npm run docs:screenshots` (Playwright + chromium) (DR-017).
 - `.specify/memory/app/technology-stack.md` must record MkDocs as the documentation tool with the taxonomy and quality requirements.
+- The running app must expose the built docs site at `/docs` via Express static, and link to it from both the unsigned login screen (the homepage) and the dashboard header (the signed-in homepage), so users can find documentation without leaving the app.
 
 ## Contracts / Integration Surfaces
 

@@ -169,6 +169,9 @@ export function App() {
             <button style={primaryButtonStyle}>Sign in</button>
           </form>
           {error ? <p style={{ color: '#a02727', marginTop: 16 }}>{error}</p> : null}
+          <p style={{ marginTop: 20, fontSize: 13, color: '#6d6044' }}>
+            New here? Browse the <a href="/docs/" target="_blank" rel="noopener noreferrer" style={{ color: '#1f3a5f', fontWeight: 700 }}>application documentation</a> for an overview of capabilities, requirements, and operations.
+          </p>
         </div>
       </div>
     );
@@ -189,12 +192,22 @@ export function App() {
             <div style={{ minWidth: 260 }}>
               <div style={{ fontWeight: 700 }}>{dashboard.staffUser.fullName}</div>
               <div style={{ opacity: 0.8 }}>{dashboard.staffUser.email}</div>
-              <button
-                onClick={() => submit(() => request('/api/session/logout', 'POST'), 'Signed out successfully.', () => setDashboard(null))}
-                style={{ ...secondaryButtonStyle, marginTop: 16, color: '#fff', borderColor: 'rgba(255,255,255,0.35)' }}
-              >
-                Sign out
-              </button>
+              <div style={{ display: 'flex', gap: 8, marginTop: 16, flexWrap: 'wrap' }}>
+                <a
+                  href="/docs/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ ...secondaryButtonStyle, color: '#fff', borderColor: 'rgba(255,255,255,0.35)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
+                >
+                  Docs
+                </a>
+                <button
+                  onClick={() => submit(() => request('/api/session/logout', 'POST'), 'Signed out successfully.', () => setDashboard(null))}
+                  style={{ ...secondaryButtonStyle, color: '#fff', borderColor: 'rgba(255,255,255,0.35)' }}
+                >
+                  Sign out
+                </button>
+              </div>
             </div>
           </div>
         </header>

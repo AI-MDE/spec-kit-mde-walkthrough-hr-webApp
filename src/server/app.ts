@@ -84,6 +84,7 @@ export function buildApp() {
 
   app.use(express.json());
   app.use(express.static('dist/public'));
+  app.use('/docs', express.static('mkdocs/site'));
 
   app.get('/', (_request, response) => {
     response.type('html').send(renderHtml());

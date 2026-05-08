@@ -14,3 +14,6 @@
 | 2026-05-08T16:30:00-04:00 | user | clarify "split docs into Business/Requirements/Design/Usage/Operate" | added the five-folder taxonomy requirement (DR-016/DR-017 in the preset) |
 | 2026-05-08T16:35:00-04:00 | assistant | speckit.mde.clarify | restructured docs/ via git mv (users → usage, system → design); authored business/, requirements/, operate/ trees; updated mkdocs/scripts/setup.ps1, tools/capture-docs-screenshots.mjs, technology-stack memory, and the spec to match |
 | 2026-05-08T16:45:00-04:00 | assistant | mkdocs build --strict | passed cleanly after replacing two relative links to non-doc files with literal paths |
+| 2026-05-08T17:30:00-04:00 | user | clarify "wire docs into the running app" | requested generated docs accessible from the homepage plus a menu option |
+| 2026-05-08T17:35:00-04:00 | assistant | speckit.mde.clarify | mounted mkdocs/site at /docs in Express; added Docs button to the dashboard header and an `application documentation` link to the login screen; updated operate/deployment.md and re-captured screenshots |
+| 2026-05-08T17:50:00-04:00 | assistant | npm run docs:screenshots | unblocked stale capture (env var PORT was bleeding in from the harness; replaced PORT-derived default with an explicit SCREENSHOT_PORT) |

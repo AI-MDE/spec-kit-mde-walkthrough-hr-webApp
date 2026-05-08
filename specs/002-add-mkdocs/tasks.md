@@ -25,6 +25,11 @@
 - [x] Update `mkdocs/scripts/setup.ps1` to junction the five new folders and to generate a SUMMARY.md with the five sections
 - [x] Update `tools/capture-docs-screenshots.mjs` output path to `docs/usage/screenshots/`
 - [x] Update `.specify/memory/app/technology-stack.md` with the taxonomy and quality requirements
+- [x] Mount `mkdocs/site/` at `/docs` in `src/server/app.ts`
+- [x] Add `Docs` link to the dashboard header in `src/client/App.tsx`
+- [x] Add `application documentation` link to the login screen in `src/client/App.tsx`
+- [x] Re-capture `docs/usage/screenshots/*.png` so the dashboard shot includes the new `Docs` button and the login shot includes the documentation link
+- [x] Update `docs/operate/deployment.md` with the `docs:setup`/`docs:build` deployment steps and the `/docs` route
 
 ## Validation Tasks
 

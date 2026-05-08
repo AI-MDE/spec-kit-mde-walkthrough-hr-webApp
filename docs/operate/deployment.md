@@ -21,6 +21,8 @@ A copy is checked into `.env.example` at the repo root.
 ```text
 npm install
 npm run build
+npm run docs:setup
+npm run docs:build
 DATABASE_URL=...  npm run db:create
 DATABASE_URL=...  npm run db:migrate
 DATABASE_URL=...  npm run db:seed       # only on a fresh environment
@@ -29,16 +31,22 @@ SESSION_SECRET=... DATABASE_URL=... PORT=3001 node dist/server/index.js
 
 The bundled server is `dist/server/index.js`. The React client is bundled into `dist/client/` and served by the same Express runtime, so there is no separate static-host step.
 
+The MkDocs site is served by the same Express runtime at `/docs` (i.e. `http://<host>:<port>/docs/`). Running `docs:setup` and `docs:build` before starting the server is required to make the in-app `Docs` link resolve; if `mkdocs/site/` is missing, `/docs` returns 404 but the rest of the app still works.
+
 ## Subsequent deployments
 
 ```text
 npm ci
 npm run build
+npm run docs:setup
+npm run docs:build
 DATABASE_URL=... npm run db:migrate     # idempotent; safe to re-run
 SESSION_SECRET=... DATABASE_URL=... PORT=3001 node dist/server/index.js
 ```
 
 Skip `db:seed` on existing environments — it inserts seeded test data and is intended for fresh databases only.
+
+The docs site is rebuilt every deployment so it stays in sync with whatever the code release ships.
 
 ## Validation after deployment
 

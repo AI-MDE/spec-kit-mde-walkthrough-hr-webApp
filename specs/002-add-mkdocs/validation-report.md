@@ -29,6 +29,10 @@ COMPLETE
 | Five-folder taxonomy (DR-016) | pass — `docs/{business,requirements,design,usage,operate}/` populated; per-capability files for the first four; cross-cutting deployment/database/runbook/screenshot-capture in `operate/` |
 | Diagram presence per design doc (DR-017) | pass — LDM, PDM, Architecture, at least one Interaction, at least one State diagram in each |
 | Screenshot presence per usage doc (DR-017) | pass — every usage page embeds at least one capture from `docs/usage/screenshots/` |
+| `GET /docs/` against running app | pass — HTTP 200, returns the MkDocs `index.html` |
+| `GET /docs/usage/employee-management/` against running app | pass — HTTP 200, returns the deep-link page through the same static mount |
+| `Docs` button visible on dashboard header (re-captured screenshot) | pass — top-right cluster shows `Docs` then `Sign out` |
+| Documentation link visible on login screen (re-captured screenshot) | pass — `New here? Browse the application documentation` link below the sign-in button |
 
 ## Notes
 
