@@ -1,0 +1,4 @@
+mkdocs>=1.5,<2.0
+mkdocs-material>=9.0,<10.0
+mkdocs-literate-nav>=0.6
+pymdown-extensions>=10.0

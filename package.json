@@ -4,13 +4,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npm run build && node dist/server/index.js",
+    "dev": "npm run build && node --env-file=.env dist/server/index.js",
     "build": "node config/build.mjs",
-    "start": "npm run build && node dist/server/index.js",
-    "db:create": "node db/scripts/create.mjs",
-    "db:migrate": "node db/scripts/migrate.mjs",
-    "db:seed": "node db/scripts/seed.mjs",
-    "test": "node db/scripts/run-tests.mjs"
+    "start": "npm run build && node --env-file=.env dist/server/index.js",
+    "db:create": "node --env-file=.env db/scripts/create.mjs",
+    "db:migrate": "node --env-file=.env db/scripts/migrate.mjs",
+    "db:seed": "node --env-file=.env db/scripts/seed.mjs",
+    "test": "node --env-file=.env db/scripts/run-tests.mjs",
+    "docs:setup": "pwsh -File mkdocs/scripts/setup.ps1 -Force",
+    "docs:serve": "pwsh -File mkdocs/scripts/serve.ps1",
+    "docs:build": "pwsh -File mkdocs/scripts/serve.ps1 -Build",
+    "docs:screenshots": "node tools/capture-docs-screenshots.mjs"
   },
   "dependencies": {
     "express": "^4.21.2",
@@ -20,6 +24,7 @@
   },
   "devDependencies": {
     "esbuild": "^0.25.10",
+    "playwright": "^1.59.1",
     "supertest": "^7.1.4",
     "tsx": "^4.20.6",
     "vitest": "^3.2.4"
