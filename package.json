@@ -14,7 +14,7 @@
     "docs:setup": "pwsh -File mkdocs/scripts/setup.ps1 -Force",
     "docs:serve": "pwsh -File mkdocs/scripts/serve.ps1",
     "docs:build": "pwsh -File mkdocs/scripts/serve.ps1 -Build",
-    "docs:screenshots": "node tools/capture-docs-screenshots.mjs"
+    "docs:screenshots": "node --env-file=.env tools/capture-docs-screenshots.mjs"
   },
   "dependencies": {
     "express": "^4.21.2",

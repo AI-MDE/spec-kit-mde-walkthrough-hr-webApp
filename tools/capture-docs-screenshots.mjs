@@ -3,7 +3,8 @@ const { chromium } = playwright;
 import { mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
-const baseUrl = process.env.SCREENSHOT_BASE_URL || 'http://127.0.0.1:3001';
+const appPort = process.env.PORT || '3001';
+const baseUrl = process.env.SCREENSHOT_BASE_URL || `http://127.0.0.1:${appPort}`;
 const outputDir = 'docs/usage/screenshots';
 const credentials = {
   email: process.env.SEED_ADMIN_EMAIL || 'admin@hris.local',
