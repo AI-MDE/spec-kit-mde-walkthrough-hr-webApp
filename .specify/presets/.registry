@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "presets": {
+    "mde": {
+      "version": "0.5.0",
+      "source": "local",
+      "manifest_hash": "sha256:72803b4b256a288b2ea6bce57cddbe63fe0674e8ba4726036042ea461f9dfe44",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {},
+      "registered_skills": [],
+      "installed_at": "2026-05-08T17:27:59.652475+00:00"
+    }
+  }
+}
