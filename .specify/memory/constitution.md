@@ -48,3 +48,22 @@
 
 **Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
 <!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+
+<!-- mde-preset:start -->
+## mde Preset Reference
+
+This project incorporates the mde preset. Principle X (Preset Authority) is binding.
+
+Authoritative preset sources:
+
+- .specify/presets/mde/RESOLUTION.md
+- .specify/presets/mde/QUESTION_POLICY.md
+- .specify/presets/mde/IMPACT_ANALYSIS.md
+- .specify/presets/mde/commands/
+- .specify/presets/mde/templates/constitution-template-mde-addendum.md
+
+If this constitution does not yet contain a Principle X (Preset Authority) section because /speckit-constitution has not been run under preset authority, the addendum file above is the binding source until it is.
+
+The preset's commands/ folder governs slash-command behavior.
+.specify/presets/mde/docs/ is human reference only — agents must not read from it.
+<!-- mde-preset:end -->
