@@ -1,11 +1,11 @@
 # Questions
 
 ## Status
-PENDING REVIEW
+APPROVED
 
 ## Instructions
-Review the questions and default answers below. Edit answers directly if needed.
-If you say `next`, the proposed answers are treated as approved.
+These approved answers were applied by `next` on `2026-05-08`.
+If you want to revisit them, refine the spec or create a follow-on scoped change.
 
 ## Questions
 
@@ -21,7 +21,7 @@ Impact if changed:
 Broadens scope into additional user journeys, permissions, and user-facing documentation.
 
 Status:
-proposed
+applied
 
 ### Q2. How should assignment staffing work in v1?
 
@@ -35,7 +35,7 @@ Impact if changed:
 Could expand the spec into recommendation logic, ranking rules, or optimization workflows that affect data model, acceptance criteria, and implementation complexity.
 
 Status:
-proposed
+applied
 
 ### Q3. What access-control depth should this spec assume?
 
@@ -49,4 +49,4 @@ Impact if changed:
 Could introduce broader policy, capability, and UI scope around approvals, restricted actions, and audit behavior.
 
 Status:
-proposed
+applied

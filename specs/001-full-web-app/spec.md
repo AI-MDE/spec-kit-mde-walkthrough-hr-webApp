@@ -2,7 +2,7 @@
 
 **Feature Branch**: `[001-full-web-app]`  
 **Created**: 2026-05-08  
-**Status**: Draft  
+**Status**: Complete  
 **Input**: User description: "create a full web-app"
 
 ## Summary
@@ -16,6 +16,7 @@ Create the first end-to-end internal HRIS web application for managing employees
 - capability: `.specify/memory/app/capabilities/assignment-management.md` (create)
 - business-requirement: `.specify/memory/app/business-requirements.md` (modify)
 - glossary: `.specify/memory/app/glossary.md` (modify)
+- technology-stack: `.specify/memory/app/technology-stack.md` (modify)
 - data-model: `.specify/memory/app/data-model.md` (create)
 - contract: `specs/001-full-web-app/contracts/` (create)
 - code: `src/` (create)
@@ -36,9 +37,17 @@ Turn the HRIS project baseline into a usable internal web application where staf
 - `specs/001-full-web-app/`
 - `.specify/memory/app/business-requirements.md`
 - `.specify/memory/app/glossary.md`
+- `.specify/memory/app/technology-stack.md`
+- `.specify/memory/app/questions.md`
 - `.specify/memory/app/data-model.md`
 - `.specify/memory/app/capabilities/`
 - `specs/001-full-web-app/contracts/`
+- `package.json`
+- `db/`
+- `migrations/`
+- `db/seeds/`
+- `config/`
+- `.env.example`
 - `src/`
 - `tests/`
 - `docs/users/`
@@ -51,6 +60,7 @@ Turn the HRIS project baseline into a usable internal web application where staf
 - Advanced analytics, forecasting, or BI dashboards
 - Third-party integrations with identity providers, HR systems, or project-management tools
 - Automated assignment optimization beyond basic qualification checks
+- A detailed role-by-role permission matrix beyond a shared internal-staff access model
 
 ## Current Context
 
@@ -58,6 +68,13 @@ Turn the HRIS project baseline into a usable internal web application where staf
 - Durable project memory defines the initial domain around employees, skills, and assignments.
 - No application source code, UI, tests, or feature-specific contracts exist yet.
 - The approved architecture profile is a web monolith intended for internal staff workflows.
+- Concrete technology-stack choices and persistence wiring have not yet been promoted into app memory.
+
+## Capability Links
+
+- `.specify/memory/app/capabilities/employee-management.md`
+- `.specify/memory/app/capabilities/skill-management.md`
+- `.specify/memory/app/capabilities/assignment-management.md`
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -119,12 +136,13 @@ Managers and operations staff create assignments, define required skills, and pl
 
 ### Functional Requirements
 
-- **FR-001**: The system MUST restrict the HRIS web application to authorized internal staff.
+- **FR-001**: The system MUST restrict the HRIS web application to authenticated internal staff using a shared staff-access model for v1.
 - **FR-002**: The system MUST allow staff to create, view, update, search, filter, and archive employee records.
 - **FR-003**: The system MUST maintain a reusable catalog of skills that staff can create, update, search, and retire.
 - **FR-004**: The system MUST allow staff to associate one or more skills with an employee profile and preserve those relationships over time.
 - **FR-005**: The system MUST allow staff to create, view, update, search, and track assignments with status and staffing details.
 - **FR-006**: The system MUST allow staff to define required skills for an assignment and review whether candidate employees meet those requirements.
+- **FR-006a**: The system MUST support manual staffing decisions for assignments and is not required to automate candidate ranking or optimization in this spec.
 - **FR-007**: The system MUST prevent or clearly warn against invalid staffing actions such as assigning archived employees or using retired skills as active requirements.
 - **FR-008**: The system MUST provide linked navigation so staff can move between employee, skill, and assignment views without re-entering core context.
 - **FR-009**: The system MUST preserve a historical record of archived employees, retired skills, and completed assignments for reference and audit-friendly review.
@@ -148,19 +166,21 @@ Managers and operations staff create assignments, define required skills, and pl
 
 - Modify `.specify/memory/app/business-requirements.md` to promote the HRIS baseline into a concrete web-app scope.
 - Modify `.specify/memory/app/glossary.md` if the spec introduces durable terms for staffing, statuses, or qualification language.
+- Propose `.specify/memory/app/technology-stack.md` entries for the web-app delivery model, persistence layer, and authentication/session approach before implementation planning proceeds.
 - Create `.specify/memory/app/data-model.md` to define the employee, skill, assignment, and relationship model.
 - Create capability files for employee management, skill management, and assignment management.
-- No technology-stack or constitution change is proposed in this spec.
+- No constitution change is proposed in this spec.
 
 ## Questions
 
-Open scope questions are tracked in `specs/001-full-web-app/questions.md`.
+Approved spec-local scope decisions are recorded in `specs/001-full-web-app/questions.md`.
 
-- Q1 proposes limiting v1 to staff-admin workflows rather than employee self-service.
-- Q2 proposes manual assignment planning rather than automatic matching or optimization.
-- Q3 proposes a simple shared internal-staff access model for v1, with a detailed role matrix deferred.
+- Q1 limits v1 to staff-admin workflows rather than employee self-service.
+- Q2 limits v1 staffing to manual assignment management rather than automatic matching or optimization.
+- Q3 uses a simple shared internal-staff access model for v1 and defers a detailed role matrix.
+- App-wide implementation defaults were approved in `.specify/memory/app/questions.md` for a React-based internal UI, PostgreSQL persistence, and app-managed session authentication.
 
-Say `next` after reviewing or editing the proposed answers.
+Planning and implementation can proceed from the approved defaults above.
 
 ## Success Criteria *(mandatory)*
 
