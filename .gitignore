@@ -1,6 +1,8 @@
 node_modules/
 dist/
 coverage/
+mkdocs/docs/
+mkdocs/site/
 .env
 .env.local
 .env.test

@@ -1,0 +1,54 @@
+site_name: HRIS Full Web App
+site_description: Internal HRIS for employee, skill, and assignment management.
+
+# Paths are relative to this file (mkdocs/mkdocs.yml).
+# docs/ contains junctions to live project content:
+#   docs/users   -> ../../docs/users     (committed user-facing capability docs + screenshots)
+#   docs/system  -> ../../docs/system    (committed system-facing capability docs + diagrams)
+#   docs/memory  -> ../../.specify/memory (live project memory)
+#   docs/specs   -> ../../specs           (live spec folders)
+#   docs/logs    -> ../../logs            (live session logs)
+# Created via scripts/setup.ps1; mkdocs/docs/ and mkdocs/site/ are gitignored.
+docs_dir: docs
+site_dir: site
+
+validation:
+  nav:
+    omitted_files: ignore
+    not_found: warn
+  links:
+    not_found: warn
+    absolute_links: ignore
+    unrecognized_links: ignore
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.indexes
+    - navigation.top
+    - content.code.copy
+    - toc.integrate
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+plugins:
+  - search
+  - literate-nav:
+      nav_file: SUMMARY.md
+
+# Nav is authored in docs/SUMMARY.md as a literate markdown list.
+# New specs, new daily logs, and new memory entries appear automatically.
