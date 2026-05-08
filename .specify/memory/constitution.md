@@ -1,53 +1,67 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# greenfield-setup-walkthrough Constitution
 
-## Core Principles
+## Domain Context
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+- Business domain: HR management
+- Primary users: internal staff
+- Initial application scope: a sample HRIS for managing employees, skills, and assignments
+- Compliance context: none
+- Default architecture profile: web-monolith
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+## I. Spec Kit First
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+Normal Spec Kit artifacts are the project contract. Scoped work is tracked through `spec.md`, `plan.md`, `tasks.md`, `review.md`, and `validation-report.md` rather than through parallel sidecar systems.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+## II. Scoped Change Control
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+Meaningful repository changes happen through scoped specs under `specs/NNN-change-name/`. Each spec must declare `Change Impact`, `Target Areas`, and `Out of Scope` before downstream planning or implementation proceeds.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## III. Durable System Knowledge
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Durable application knowledge belongs in `.specify/memory/app/`. Spec-local details stay in the active spec folder unless they become project-wide truth.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## IV. No Heavy Trace-Map System by Default
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+The project does not create trace-map files, JSON companion files, or separate implementation-contract files by default. Additional artifact types require a real project need.
+
+## V. Contracts Rule
+
+Contracts represent callable or depended-on surfaces. When future specs introduce routes, pages, events, read models, or external integrations, they belong in the spec's `contracts/` folder or durable project memory when the surface becomes app-wide.
+
+## VI. Highest Valid Change Rule
+
+Changes must land at the highest valid level: constitution, application memory, capability, or spec-only work. Broader decisions must not be buried inside local implementation tasks.
+
+## VII. Controlled AI Context
+
+Agents must read the active spec, relevant project memory, and the mde preset authority files before making file changes. Work must stay inside declared target areas and must not touch unrelated repository paths.
+
+## VIII. Validation and Evidence
+
+A spec is not complete until its declared impacts are addressed, readiness has been reviewed, and validation evidence is recorded when validation is performed. For non-code specs, artifact consistency and scope compliance are the required evidence.
+
+## IX. Session Accountability
+
+Every material user interaction and AI action is logged in `logs/<YYYY-MM-DD>.md` and mirrored to `specs/NNN-change-name/session-log.md` when the interaction targets a specific spec.
+
+## X. Preset Authority
+
+Any AI agent working in this repository must consult the mde preset before creating, modifying, or removing files. The authoritative sources are:
+
+- `.specify/presets/mde/RESOLUTION.md`
+- `.specify/presets/mde/QUESTION_POLICY.md`
+- `.specify/presets/mde/IMPACT_ANALYSIS.md`
+- `.specify/presets/mde/commands/`
+- `.specify/presets/mde/templates/`
+- `.specify/presets/mde/defaults/`
+
+`.specify/presets/mde/docs/` is human reference only and does not govern agent behavior.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution governs all future specs, plans, tasks, and implementations in the repository. Amendments must happen through scoped change control and must keep downstream artifacts consistent.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-05-08 | **Last Amended**: 2026-05-08
 
 <!-- mde-preset:start -->
 ## mde Preset Reference

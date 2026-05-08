@@ -1,11 +1,11 @@
 # Questions
 
 ## Status
-PENDING REVIEW
+APPROVED
 
 ## Instructions
-Review the questions and default answers below. Edit answers directly if needed.
-If you say `next`, the proposed answers are treated as approved.
+The approved answers below were applied by `next` on `2026-05-08`.
+Future changes should be made through a new scoped spec or by refining the affected durable artifact.
 
 ## Questions
 
@@ -28,7 +28,7 @@ Impact if changed:
 A different AR/DR rule set will be pre-populated in `spec.md`'s Application Profile section from `preset/defaults/profiles/<name>.md`.
 
 Status:
-proposed
+applied
 
 ### Q2. Project name (app title)?
 
@@ -42,7 +42,7 @@ Impact if changed:
 Replaces `[PROJECT_NAME]` placeholders in the constitution.
 
 Status:
-proposed
+applied
 
 ### Q3. Business domain?
 
@@ -56,7 +56,7 @@ Impact if changed:
 Pinned in the constitution's Domain Context section. Influences capability naming and out-of-scope decisions.
 
 Status:
-proposed
+applied
 
 ### Q4. Primary users?
 
@@ -76,7 +76,7 @@ Impact if changed:
 Pinned in the constitution's Domain Context section.
 
 Status:
-proposed
+applied
 
 ### Q5. Compliance or regulatory context?
 
@@ -98,7 +98,7 @@ Impact if changed:
 Recorded in the constitution's Constraints section.
 
 Status:
-proposed
+applied
 
 ### Q6. Accept the default AR/DR rule set for the chosen profile?
 
@@ -116,4 +116,4 @@ Impact if changed:
 On reject, `.specify/memory/app/architecture.md` and `.specify/memory/app/design-rules.md` remain empty after promotion.
 
 Status:
-proposed
+applied

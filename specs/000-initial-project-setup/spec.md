@@ -2,7 +2,7 @@
 
 **Spec Folder**: `specs/000-initial-project-setup`  
 **Created**: `2026-05-08`  
-**Status**: Draft  
+**Status**: Complete  
 **Input**: User description: "This is a sample HRIS Application, managing Employees, skills and Assignments"
 
 ## Change Impact
@@ -16,7 +16,7 @@ Establish the project baseline for a greenfield HRIS application so later scoped
 
 ## Purpose / Outcome
 
-Create the initial setup spec for a sample HRIS application centered on employee management, skill tracking, and assignment management. This setup work defines the initial project boundary, records the proposed architecture profile and design defaults, and prepares the constitution and app memory targets that will be populated after question approval in `next`.
+Create the initial setup spec for a sample HRIS application centered on employee management, skill tracking, and assignment management. This setup work defines the initial project boundary, records the approved architecture profile and design defaults, and establishes the first constitution and app-memory baseline.
 
 ## Target Areas
 
@@ -40,7 +40,7 @@ Create the initial setup spec for a sample HRIS application centered on employee
 
 ## Application Profile
 
-Profile: `web-monolith` (proposed default from Q1)  
+Profile: `web-monolith` (approved from Q1)  
 Source: `.specify/presets/mde/defaults/profiles/web-monolith.md`
 
 ### Architecture Rules
@@ -94,13 +94,13 @@ None in this setup spec. Integration contracts, routes, events, and read models 
 
 ## Questions
 
-Open setup questions are recorded in `specs/000-initial-project-setup/questions.md`.
+Resolved setup questions are recorded in `specs/000-initial-project-setup/questions.md`.
 
-- Q1 proposes the default architecture profile.
-- Q2 through Q5 capture project identity and domain context.
-- Q6 asks whether to accept the default architecture-rule and design-rule set.
+- Q1 approved the `web-monolith` architecture profile.
+- Q2 through Q5 set the project name, business domain, primary users, and compliance context.
+- Q6 approved promotion of the checked architecture and design rules.
 
-If the defaults are acceptable, say `next`. If not, edit `questions.md` and/or the `Application Profile` checkboxes before advancing.
+Further refinements should happen through follow-on scoped specs rather than by reopening this setup run.
 
 ## Acceptance / Completion Criteria
 
