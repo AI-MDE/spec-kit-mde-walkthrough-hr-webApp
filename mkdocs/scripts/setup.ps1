@@ -26,7 +26,7 @@ if (Test-Path $docs) {
     exit 0
   }
   Write-Host "Removing existing mkdocs/docs/ ..." -ForegroundColor Yellow
-  foreach ($name in 'users','system','memory','specs','logs') {
+  foreach ($name in 'business','requirements','design','usage','operate','memory','specs','logs') {
     $j = Join-Path $docs $name
     if (Test-Path $j) { cmd /c rmdir "`"$j`"" | Out-Null }
   }
@@ -36,11 +36,14 @@ if (Test-Path $docs) {
 New-Item -ItemType Directory -Path $docs | Out-Null
 
 $links = @(
-  @{ Name = 'users';  Source = 'docs\users' },
-  @{ Name = 'system'; Source = 'docs\system' },
-  @{ Name = 'memory'; Source = '.specify\memory' },
-  @{ Name = 'specs';  Source = 'specs' },
-  @{ Name = 'logs';   Source = 'logs' }
+  @{ Name = 'business';     Source = 'docs\business' },
+  @{ Name = 'requirements'; Source = 'docs\requirements' },
+  @{ Name = 'design';       Source = 'docs\design' },
+  @{ Name = 'usage';        Source = 'docs\usage' },
+  @{ Name = 'operate';      Source = 'docs\operate' },
+  @{ Name = 'memory';       Source = '.specify\memory' },
+  @{ Name = 'specs';        Source = 'specs' },
+  @{ Name = 'logs';         Source = 'logs' }
 )
 
 foreach ($l in $links) {
@@ -57,27 +60,52 @@ foreach ($l in $links) {
 $indexContent = @'
 # HRIS Full Web App
 
-Internal HRIS for managing employees, their skills, and their assignments. This site is the user-facing and system-facing reference for the application; the durable specifications and project memory are mirrored in the left sidebar straight from the project tree, no copying.
+Internal HRIS for managing employees, their skills, and their assignments. This site documents the application across five perspectives — Business (Why), Requirements (What), Design (How), Usage (Use), and Operate (Run) — alongside live views of the durable project artifacts.
 
-## Capabilities
+## Documentation perspectives (DR-016)
 
-The first release of the application covers three capabilities. Pick the perspective that matches what you are doing.
+Pick the perspective that matches the question you are trying to answer.
 
-### User Guide
+### Business — *Why*
 
-Walk-throughs aimed at internal staff who use the application day to day. Each page includes screenshots captured against the seed-populated database.
+The business case, stakeholders, and value behind each capability.
 
-- [Employee management](users/employee-management.md)
-- [Skill management](users/skill-management.md)
-- [Assignment management](users/assignment-management.md)
+- [Employee management](business/employee-management.md)
+- [Skill management](business/skill-management.md)
+- [Assignment management](business/assignment-management.md)
 
-### System Reference
+### Requirements — *What*
 
-Architecture, data model, and workflow detail aimed at engineers extending the system. Each page includes the logical and physical data models, an architecture diagram, interaction diagrams, and state diagrams where relevant.
+Functional and non-functional requirements per capability.
 
-- [Employee management](system/employee-management.md)
-- [Skill management](system/skill-management.md)
-- [Assignment management](system/assignment-management.md)
+- [Employee management](requirements/employee-management.md)
+- [Skill management](requirements/skill-management.md)
+- [Assignment management](requirements/assignment-management.md)
+
+### Design — *How*
+
+Logical Data Model, Physical Data Model, Architecture, Interaction, and State diagrams.
+
+- [Employee management](design/employee-management.md)
+- [Skill management](design/skill-management.md)
+- [Assignment management](design/assignment-management.md)
+
+### Usage — *Use*
+
+End-user walk-throughs with screenshots captured against the seed-populated database.
+
+- [Employee management](usage/employee-management.md)
+- [Skill management](usage/skill-management.md)
+- [Assignment management](usage/assignment-management.md)
+
+### Operate — *Run*
+
+Cross-cutting deployment, database lifecycle, and runbook documentation.
+
+- [Deployment](operate/deployment.md)
+- [Database](operate/database.md)
+- [Runbook](operate/runbook.md)
+- [Screenshot capture](operate/screenshot-capture.md)
 
 ### Project
 
@@ -117,14 +145,27 @@ $summaryContent = @'
 # Navigation
 
 - [Home](index.md)
-- User Guide
-    - [Employee management](users/employee-management.md)
-    - [Skill management](users/skill-management.md)
-    - [Assignment management](users/assignment-management.md)
-- System Reference
-    - [Employee management](system/employee-management.md)
-    - [Skill management](system/skill-management.md)
-    - [Assignment management](system/assignment-management.md)
+- Business — Why
+    - [Employee management](business/employee-management.md)
+    - [Skill management](business/skill-management.md)
+    - [Assignment management](business/assignment-management.md)
+- Requirements — What
+    - [Employee management](requirements/employee-management.md)
+    - [Skill management](requirements/skill-management.md)
+    - [Assignment management](requirements/assignment-management.md)
+- Design — How
+    - [Employee management](design/employee-management.md)
+    - [Skill management](design/skill-management.md)
+    - [Assignment management](design/assignment-management.md)
+- Usage — Use
+    - [Employee management](usage/employee-management.md)
+    - [Skill management](usage/skill-management.md)
+    - [Assignment management](usage/assignment-management.md)
+- Operate — Run
+    - [Deployment](operate/deployment.md)
+    - [Database](operate/database.md)
+    - [Runbook](operate/runbook.md)
+    - [Screenshot capture](operate/screenshot-capture.md)
 - Project
     - [Constitution](memory/constitution.md)
     - [App memory](memory/app/)

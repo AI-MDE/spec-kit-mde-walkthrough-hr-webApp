@@ -13,14 +13,18 @@
 - [x] Update `package.json` with `docs:setup`, `docs:serve`, `docs:build`, `docs:screenshots` scripts and add `playwright` devDep
 - [x] Update `.gitignore` to exclude `mkdocs/docs/` and `mkdocs/site/`
 - [x] Author `tools/capture-docs-screenshots.mjs` (Playwright chromium capture)
-- [x] Capture `docs/users/screenshots/{login,dashboard-employees,dashboard-skills,dashboard-assignments}.png`
-- [x] Update `docs/users/employee-management.md` to embed screenshots and a seed-data table
-- [x] Update `docs/users/skill-management.md` to embed screenshots and a seed-data table
-- [x] Update `docs/users/assignment-management.md` to embed screenshots and a seed-data table
-- [x] Rewrite `docs/system/employee-management.md` with LDM, PDM, Architecture, Interaction, State diagrams
-- [x] Rewrite `docs/system/skill-management.md` with LDM, PDM, Architecture, Interaction, State diagrams
-- [x] Rewrite `docs/system/assignment-management.md` with LDM, PDM, Architecture, Interaction, State diagrams
-- [x] Update `.specify/memory/app/technology-stack.md` with the Documentation section
+- [x] Restructure `docs/` into the five-folder taxonomy: `business/`, `requirements/`, `design/`, `usage/`, `operate/` (DR-016)
+- [x] Move `docs/users/*` to `docs/usage/*` (preserve git history via `git mv`)
+- [x] Move `docs/system/*` to `docs/design/*` (preserve git history via `git mv`)
+- [x] Capture `docs/usage/screenshots/{login,dashboard-employees,dashboard-skills,dashboard-assignments}.png`
+- [x] Author `docs/business/{employee,skill,assignment}-management.md` (Why)
+- [x] Author `docs/requirements/{employee,skill,assignment}-management.md` (What — FR/NFR + acceptance scenarios)
+- [x] Rewrite `docs/design/{employee,skill,assignment}-management.md` with LDM, PDM, Architecture, Interaction, State diagrams (DR-017)
+- [x] Update `docs/usage/{employee,skill,assignment}-management.md` to embed screenshots and seed-data tables (DR-017)
+- [x] Author `docs/operate/{deployment,database,runbook,screenshot-capture}.md` (Run, cross-cutting)
+- [x] Update `mkdocs/scripts/setup.ps1` to junction the five new folders and to generate a SUMMARY.md with the five sections
+- [x] Update `tools/capture-docs-screenshots.mjs` output path to `docs/usage/screenshots/`
+- [x] Update `.specify/memory/app/technology-stack.md` with the taxonomy and quality requirements
 
 ## Validation Tasks
 

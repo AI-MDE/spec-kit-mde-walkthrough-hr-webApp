@@ -20,13 +20,15 @@ COMPLETE
 
 | Check | Result |
 |-------|--------|
-| `pwsh -File mkdocs/scripts/setup.ps1 -Force` | pass — 5 junctions, 2 generated files |
-| `mkdocs build --strict` | pass — site built in ~2 seconds with zero warnings |
+| `pwsh -File mkdocs/scripts/setup.ps1 -Force` | pass — 8 junctions (`business`, `requirements`, `design`, `usage`, `operate`, `memory`, `specs`, `logs`), 2 generated files |
+| `mkdocs build --strict` | pass — site built in ~5 seconds with zero unrecognized-link warnings |
 | `npm run db:seed` (precondition) | pass |
 | App build (`npm run build`) and start on port 3001 | pass — HTTP 200 on `/` |
-| `node tools/capture-docs-screenshots.mjs` | pass — 4 PNGs written to `docs/users/screenshots/` |
+| `node tools/capture-docs-screenshots.mjs` | pass — 4 PNGs written to `docs/usage/screenshots/` |
 | Screenshot fidelity (manual spot-check) | pass — login screen, employees with seeded Alex Carter / Jordan Lee / Morgan Silva, skills tab with SK-001/SK-002/SK-003, assignments tab with AS-100/AS-101 |
-| Diagram presence (per system doc) | pass — LDM, PDM, Architecture, at least one Interaction, at least one State diagram in each |
+| Five-folder taxonomy (DR-016) | pass — `docs/{business,requirements,design,usage,operate}/` populated; per-capability files for the first four; cross-cutting deployment/database/runbook/screenshot-capture in `operate/` |
+| Diagram presence per design doc (DR-017) | pass — LDM, PDM, Architecture, at least one Interaction, at least one State diagram in each |
+| Screenshot presence per usage doc (DR-017) | pass — every usage page embeds at least one capture from `docs/usage/screenshots/` |
 
 ## Notes
 

@@ -11,3 +11,6 @@
 | 2026-05-08T15:55:00-04:00 | assistant | mkdocs build --strict | passed in ~2 seconds with zero warnings |
 | 2026-05-08T16:05:00-04:00 | assistant | npm run docs:screenshots | captured login + 3 dashboard tabs against seed data on :3001 |
 | 2026-05-08T16:10:00-04:00 | assistant | speckit.mde.next | finalized review.md and validation-report.md; spec marked COMPLETE |
+| 2026-05-08T16:30:00-04:00 | user | clarify "split docs into Business/Requirements/Design/Usage/Operate" | added the five-folder taxonomy requirement (DR-016/DR-017 in the preset) |
+| 2026-05-08T16:35:00-04:00 | assistant | speckit.mde.clarify | restructured docs/ via git mv (users → usage, system → design); authored business/, requirements/, operate/ trees; updated mkdocs/scripts/setup.ps1, tools/capture-docs-screenshots.mjs, technology-stack memory, and the spec to match |
+| 2026-05-08T16:45:00-04:00 | assistant | mkdocs build --strict | passed cleanly after replacing two relative links to non-doc files with literal paths |
