@@ -60,13 +60,13 @@ foreach ($l in $links) {
 $indexContent = @'
 # HRIS Full Web App
 
-Internal HRIS for managing employees, their skills, and their assignments. This site documents the application across five perspectives — Business (Why), Requirements (What), Design (How), Usage (Use), and Operate (Run) — alongside live views of the durable project artifacts.
+Internal HRIS for managing employees, their skills, and their assignments. This site documents the application across five perspectives - Business (Why), Requirements (What), Design (How), Usage (Use), and Operate (Run) - alongside live views of the durable project artifacts.
 
 ## Documentation perspectives (DR-016)
 
 Pick the perspective that matches the question you are trying to answer.
 
-### Business — *Why*
+### Business - *Why*
 
 The business case, stakeholders, and value behind each capability.
 
@@ -74,7 +74,7 @@ The business case, stakeholders, and value behind each capability.
 - [Skill management](business/skill-management.md)
 - [Assignment management](business/assignment-management.md)
 
-### Requirements — *What*
+### Requirements - *What*
 
 Functional and non-functional requirements per capability.
 
@@ -82,7 +82,7 @@ Functional and non-functional requirements per capability.
 - [Skill management](requirements/skill-management.md)
 - [Assignment management](requirements/assignment-management.md)
 
-### Design — *How*
+### Design - *How*
 
 Logical Data Model, Physical Data Model, Architecture, Interaction, and State diagrams.
 
@@ -90,7 +90,7 @@ Logical Data Model, Physical Data Model, Architecture, Interaction, and State di
 - [Skill management](design/skill-management.md)
 - [Assignment management](design/assignment-management.md)
 
-### Usage — *Use*
+### Usage - *Use*
 
 End-user walk-throughs with screenshots captured against the seed-populated database.
 
@@ -98,7 +98,7 @@ End-user walk-throughs with screenshots captured against the seed-populated data
 - [Skill management](usage/skill-management.md)
 - [Assignment management](usage/assignment-management.md)
 
-### Operate — *Run*
+### Operate - *Run*
 
 Cross-cutting deployment, database lifecycle, and runbook documentation.
 
@@ -145,23 +145,23 @@ $summaryContent = @'
 # Navigation
 
 - [Home](index.md)
-- Business — Why
+- Business - Why
     - [Employee management](business/employee-management.md)
     - [Skill management](business/skill-management.md)
     - [Assignment management](business/assignment-management.md)
-- Requirements — What
+- Requirements - What
     - [Employee management](requirements/employee-management.md)
     - [Skill management](requirements/skill-management.md)
     - [Assignment management](requirements/assignment-management.md)
-- Design — How
+- Design - How
     - [Employee management](design/employee-management.md)
     - [Skill management](design/skill-management.md)
     - [Assignment management](design/assignment-management.md)
-- Usage — Use
+- Usage - Use
     - [Employee management](usage/employee-management.md)
     - [Skill management](usage/skill-management.md)
     - [Assignment management](usage/assignment-management.md)
-- Operate — Run
+- Operate - Run
     - [Deployment](operate/deployment.md)
     - [Database](operate/database.md)
     - [Runbook](operate/runbook.md)
