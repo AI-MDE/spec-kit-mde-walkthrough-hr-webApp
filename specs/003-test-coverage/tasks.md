@@ -13,6 +13,8 @@
 - [x] Update `db/scripts/run-tests.mjs` to drop+reseed the test database before each run
 - [x] Update `db/scripts/run-tests.mjs` to spawn vitest with `--coverage`
 - [x] Update `db/scripts/run-tests.mjs` to read `coverage-summary.json` post-run and emit labeled warnings for any metric below 70%
+- [x] Update `db/scripts/run-tests.mjs` to also write `docs/operate/test-coverage.md` from the same summary on every successful run
+- [x] Update `mkdocs/scripts/setup.ps1` so `Test coverage` appears under Operate in the generated index/SUMMARY
 - [x] Update `.specify/memory/app/technology-stack.md` Testing and Validation section to record the framework, runner-reset behavior, coverage tool, output paths, and soft threshold
 
 ## Validation Tasks

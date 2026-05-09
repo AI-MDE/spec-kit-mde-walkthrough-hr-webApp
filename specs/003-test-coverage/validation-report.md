@@ -23,6 +23,8 @@ COMPLETE
 | `coverage/coverage-summary.json` | present |
 | `coverage/lcov-report/` (HTML, bonus) | present |
 | `coverage/` git-ignored | confirmed — not staged |
+| `docs/operate/test-coverage.md` written by runner | present — headline + per-file + threshold-violations sections populated from `coverage-summary.json` |
+| `Test coverage` appears in Operate nav (mkdocs site) | confirmed — `mkdocs build --strict` clean |
 
 ### Coverage numbers (from `coverage/coverage-summary.json`)
 

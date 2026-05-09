@@ -106,6 +106,7 @@ Cross-cutting deployment, database lifecycle, and runbook documentation.
 - [Database](operate/database.md)
 - [Runbook](operate/runbook.md)
 - [Screenshot capture](operate/screenshot-capture.md)
+- [Test coverage](operate/test-coverage.md)
 
 ### Project
 
@@ -166,6 +167,7 @@ $summaryContent = @'
     - [Database](operate/database.md)
     - [Runbook](operate/runbook.md)
     - [Screenshot capture](operate/screenshot-capture.md)
+    - [Test coverage](operate/test-coverage.md)
 - Project
     - [Constitution](memory/constitution.md)
     - [App memory](memory/app/)

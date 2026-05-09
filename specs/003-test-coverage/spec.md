@@ -4,7 +4,9 @@
 
 - ops: `package.json` (modify) — add `@vitest/coverage-v8` devDependency
 - ops: `vitest.config.mjs` (create) — coverage provider, reporters, include/exclude
-- code: `db/scripts/run-tests.mjs` (modify) — pass `--coverage`; drop/reset the test database before every run; post-run soft 70% threshold check
+- code: `db/scripts/run-tests.mjs` (modify) — pass `--coverage`; drop/reset the test database before every run; post-run soft 70% threshold check; auto-generate `docs/operate/test-coverage.md` from `coverage-summary.json`
+- documentation: `docs/operate/test-coverage.md` (create — auto-generated) — operational coverage page surfaced in the Operate section of the docs site
+- documentation: `mkdocs/scripts/setup.ps1` (modify) — link `Test coverage` into the Operate section of the generated index/SUMMARY
 - memory: `.specify/memory/app/technology-stack.md` (modify) — Testing and Validation section records the coverage tool and the soft threshold
 - documentation: `specs/003-test-coverage/` (create) — full spec lifecycle
 
@@ -51,6 +53,7 @@ Not applicable — this is a normal scoped change.
 - A soft 70% threshold prints a clearly-labeled `WARN:` for each metric that falls below, but does not change the exit code.
 - Running tests does not leave stale state in the test database between runs (the runner drops and reseeds before every test).
 - `validation-report.md` records the four headline coverage numbers and the threshold.
+- `docs/operate/test-coverage.md` is rewritten on every successful `npm test` run with the headline metrics, per-file table, and threshold violation list, and appears in the Operate section of the MkDocs site (DR-016 Operate perspective).
 - `.specify/memory/app/technology-stack.md` records the coverage tool, output paths, and threshold.
 
 ## Contracts / Integration Surfaces
