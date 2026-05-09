@@ -29,6 +29,13 @@
 
 - Automated test focus: API, workflow, and UI integration relevant to employee, skill, and assignment flows
 - Validation expectation: runnable build, test, and database lifecycle scripts in the repository
+- Test framework: Vitest 3.x with Supertest for HTTP integration
+- Test database isolation: `db/scripts/run-tests.mjs` drops, recreates, migrates, and seeds the `..._test` database before every run so tests are idempotent
+- Coverage tool: `@vitest/coverage-v8` with `text` + `lcov` + `json-summary` reporters
+- Coverage location: `coverage/` (gitignored): `lcov.info`, `coverage-summary.json`, plus an HTML report under `coverage/lcov-report/`
+- Coverage threshold (DR-018): soft 70% on lines, branches, functions, statements — `npm test` prints a labeled warning when any metric falls below but does not fail the build
+- Approved by: `003-test-coverage`
+- Recorded on: `2026-05-08`
 
 ## Documentation
 
